@@ -1,0 +1,225 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Mini Tech Link Finder</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #080d18;
+    color: white;
+}
+
+header {
+    text-align: center;
+    padding: 25px;
+    background: #111c30;
+    border-bottom: 2px solid #00d9ff;
+}
+
+header h1 {
+    color: #00d9ff;
+}
+
+.container {
+    max-width: 650px;
+    margin: 70px auto;
+    padding: 25px;
+    background: #111c30;
+    border-radius: 15px;
+    box-shadow: 0 0 25px #00d9ff22;
+}
+
+h2 {
+    text-align: center;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    margin-top: 20px;
+    border-radius: 8px;
+    border: 1px solid #00d9ff;
+    background: #080d18;
+    color: white;
+    font-size: 16px;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 8px;
+    background: #00d9ff;
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background: white;
+}
+
+.result {
+    margin-top: 25px;
+    padding: 15px;
+    background: #080d18;
+    border-radius: 10px;
+    overflow-wrap: anywhere;
+}
+
+a {
+    color: #00d9ff;
+}
+
+.hidden {
+    display: none;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #aaa;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>MINI TECH</h1>
+    <p>Link Finder & Downloader</p>
+</header>
+
+<div class="container">
+
+    <h2>Find Your Link</h2>
+
+    <p>Paste your website or direct file link below.</p>
+
+    <input
+        type="url"
+        id="urlInput"
+        placeholder="https://example.com/file.pdf"
+    >
+
+    <button onclick="findLink()">FIND LINK</button>
+
+    <div id="result" class="result hidden">
+
+        <h3>Link Found</h3>
+
+        <p id="linkText"></p>
+
+        <button onclick="openLink()">
+            OPEN LINK
+        </button>
+
+        <button id="downloadBtn" onclick="downloadFile()">
+            DOWNLOAD FILE
+        </button>
+
+        <p id="status"></p>
+
+    </div>
+
+</div>
+
+<footer>
+    Mini Tech © 2026
+</footer>
+
+<script>
+
+let currentURL = "";
+
+function findLink() {
+
+    const input = document.getElementById("urlInput").value.trim();
+
+    const result = document.getElementById("result");
+    const linkText = document.getElementById("linkText");
+    const status = document.getElementById("status");
+    const downloadBtn = document.getElementById("downloadBtn");
+
+    try {
+
+        const url = new URL(input);
+
+        if (url.protocol !== "http:" &&
+            url.protocol !== "https:") {
+
+            throw new Error("Invalid link");
+        }
+
+        currentURL = url.href;
+
+        result.classList.remove("hidden");
+
+        linkText.textContent = currentURL;
+
+        status.textContent = "Link is ready to open.";
+
+        const fileExtensions = [
+            ".pdf", ".jpg", ".jpeg", ".png",
+            ".zip", ".mp3", ".mp4", ".txt",
+            ".doc", ".docx", ".apk"
+        ];
+
+        const isFile = fileExtensions.some(
+            extension => url.pathname.toLowerCase().endsWith(extension)
+        );
+
+        downloadBtn.style.display =
+            isFile ? "block" : "none";
+
+    } catch (error) {
+
+        alert("Please enter a valid URL!");
+
+    }
+}
+
+function openLink() {
+
+    if (currentURL) {
+        window.open(currentURL, "_blank");
+    }
+
+}
+
+function downloadFile() {
+
+    if (!currentURL) return;
+
+    const link = document.createElement("a");
+
+    link.href = currentURL;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+
+    link.download = "";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+}
+
+</script>
+
+</body>
+</html>
